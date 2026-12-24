@@ -8,7 +8,7 @@ button{width:100%;font:inherit;font-weight:700;padding:15px;border:0;border-radi
 <form id="lf" hidden><h1>Семейная страница</h1><p>Здесь семейные фотографии и документы. Чтобы открыть, введите пароль.</p><label for="pw">Пароль</label><input id="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><label class="rm"><input id="rm" type="checkbox" checked>Запомнить на этом телефоне</label><button id="go">Открыть</button><p id="msg" role="status"></p></form>
 <noscript><p>Откройте эту страницу в обычном браузере: Chrome, Safari или Яндекс.</p></noscript>
 <script>
-(()=>{const C={"salt": "C/kHph6rPVuFLnfMhW/Vfw==", "it": 1000000, "v": "647538e24c"},$=i=>document.getElementById(i),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),wait=t=>new Promise(r=>setTimeout(r,t));let key;
+(()=>{const C={"salt": "C/kHph6rPVuFLnfMhW/Vfw==", "it": 1000000, "v": "516651716a"},$=i=>document.getElementById(i),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),wait=t=>new Promise(r=>setTimeout(r,t));let key;
 // ключ хранится в браузере так, что прочитать его нельзя, можно только расшифровать им страницу
 const db=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('fam',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',m),q=f(t.objectStore('k'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
 const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-zа-я0-9]/g,'');
@@ -26,7 +26,7 @@ async function show(b){const t=JSON.parse(new TextDecoder().decode(await dec(key
  for(const i of document.querySelectorAll('img[data-b]'))io.observe(i);
  addEventListener('online',()=>{for(const i of document.querySelectorAll('img[data-b]')){io.unobserve(i);io.observe(i)}});
  for(const j of t.js){const e=document.createElement('script');e.textContent=j;document.body.append(e)}
- $('forget').onclick=()=>db('readwrite',o=>o.clear()).catch(()=>{}).then(()=>location.replace(location.pathname));
+ $('forget').onclick=()=>{try{localStorage.clear()}catch{}db('readwrite',o=>o.clear()).catch(()=>{}).then(()=>location.replace(location.pathname))};
  scrollTo(0,0);
  for(const f of t.fonts)get(f.n).then(b=>dec(key,b)).then(b=>new FontFace(f.f,b,{style:f.s,weight:f.w,unicodeRange:f.u}).load()).then(x=>document.fonts.add(x)).catch(()=>{})}
 const main=get('p'+C.v);main.catch(()=>{});
