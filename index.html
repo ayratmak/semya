@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Семейная страница</title><link rel="icon" href="data:,"><style id="ls">
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#e4ebe9;color:#231c36;font:400 19px/1.5 Arial,sans-serif}
+form{width:100%;max-width:420px}h1{font:600 38px/1.1 Georgia,serif;color:#3e2a74;margin:0 0 14px}p{margin:0 0 18px}
+label{display:block;font-weight:700;margin-bottom:8px}#pw{width:100%;font:inherit;font-size:20px;padding:15px 16px;border:2px solid #3e2a74;border-radius:10px;background:#fff;color:inherit}
+.rm{display:flex;gap:12px;align-items:center;font-weight:400;margin:16px 0 20px}.rm input{width:24px;height:24px;flex:none;accent-color:#3e2a74}
+button{width:100%;font:inherit;font-weight:700;padding:15px;border:0;border-radius:10px;background:#3e2a74;color:#fff;cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #d9482b;outline-offset:3px}#msg{min-height:3em;margin-top:16px}</style></head><body>
+<form id="lf" hidden><h1>Семейная страница</h1><p>Здесь семейные фотографии и документы. Чтобы открыть, введите пароль.</p><label for="pw">Пароль</label><input id="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><label class="rm"><input id="rm" type="checkbox" checked>Запомнить на этом телефоне</label><button id="go">Открыть</button><p id="msg" role="status"></p></form>
+<noscript><p>Откройте эту страницу в обычном браузере: Chrome, Safari или Яндекс.</p></noscript>
+<script>
+(()=>{const C={"salt": "C/kHph6rPVuFLnfMhW/Vfw==", "it": 1000000, "v": "44be3d5c59"},$=i=>document.getElementById(i),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),wait=t=>new Promise(r=>setTimeout(r,t));let key;
+// ключ хранится в браузере так, что прочитать его нельзя, можно только расшифровать им страницу
+const db=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('fam',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',m),q=f(t.objectStore('k'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
+const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-zа-я0-9]/g,'');
+async function derive(p){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(p)),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:ub(C.salt),iterations:C.it},b,{name:'AES-GCM',length:256},false,['decrypt'])}
+const dec=(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
+async function get(n){for(let i=0;;i++){try{const r=await fetch('d/'+n+'.bin');if(!r.ok)throw Error(r.status);return new Uint8Array(await r.arrayBuffer())}catch(e){if(i>3)throw e;await wait(600*2**i)}}}
+const urls={},open_=n=>urls[n]||=get(n).then(b=>dec(key,b)).then(b=>URL.createObjectURL(new Blob([b],{type:'image/webp'}))).catch(e=>{delete urls[n];throw e});
+// снимок: лёгкий при прокрутке, крупный по нажатию
+window.LZ={load(i){if(!i.dataset.b)return Promise.resolve(i.src);return i._p||=open_(i.dataset.b).then(u=>{i.src=u;i.style.background='';delete i.dataset.b;return u}).catch(()=>{i._p=0;return i.src})},
+ big(s,i){const l=s.dataset.l,t=i._t={};LZ.load(s).then(u=>{if(i._t==t)i.src=u}).then(()=>l&&open_(l)).then(u=>{if(u&&i._t==t)i.src=u}).catch(()=>{})}};
+async function show(b){const t=JSON.parse(new TextDecoder().decode(await dec(key,b)));$('ls').remove();document.documentElement.classList.add('js');document.title=t.title;
+ const s=document.createElement('style');s.textContent=t.css;document.head.append(s);document.body.innerHTML=t.body;
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)LZ.load(e.target).then(()=>{if(!e.target.dataset.b)io.unobserve(e.target)})},{rootMargin:'900px 0px'});
+ for(const i of document.querySelectorAll('img[data-b]'))io.observe(i);
+ addEventListener('online',()=>{for(const i of document.querySelectorAll('img[data-b]')){io.unobserve(i);io.observe(i)}});
+ for(const j of t.js){const e=document.createElement('script');e.textContent=j;document.body.append(e)}
+ $('forget').onclick=()=>db('readwrite',o=>o.clear()).catch(()=>{}).then(()=>location.replace(location.pathname));
+ scrollTo(0,0);
+ for(const f of t.fonts)get(f.n).then(b=>dec(key,b)).then(b=>new FontFace(f.f,b,{style:f.s,weight:f.w,unicodeRange:f.u}).load()).then(x=>document.fonts.add(x)).catch(()=>{})}
+const main=get('p'+C.v);main.catch(()=>{});
+const say=t=>$('msg').textContent=t;
+$('lf').onsubmit=async e=>{e.preventDefault();const p=$('pw').value,b=$('go'),rm=$('rm').checked;if(!norm(p))return say('Введите пароль.');b.disabled=true;say('Открываю…');await wait(30);
+ try{let d;try{d=await main}catch{d=await get('p'+C.v)}
+  key=await derive(p);try{await dec(key,d)}catch{say('Пароль не подошёл. Проверьте буквы и попробуйте ещё раз.');b.disabled=false;$('pw').focus();return}
+  if(rm)await db('readwrite',o=>o.put(key,C.salt)).catch(()=>{});await show(d)}
+ catch(x){say('Не получилось загрузить страницу. Проверьте интернет и нажмите ещё раз.');b.disabled=false}};
+(async()=>{if(!window.crypto||!crypto.subtle){$('lf').hidden=false;$('go').disabled=true;return say('Этот браузер не умеет открывать страницу. Откройте ссылку в Chrome, Safari или Яндекс Браузере.')}
+ try{const k=await db('readonly',o=>o.get(C.salt));if(k){key=k;return await show(await main)}}catch{}
+ $('lf').hidden=false})()})()
+</script></body></html>
