@@ -3,12 +3,14 @@
 form{width:100%;max-width:420px}h1{font:900 46px/1 "Arial Narrow",Arial,sans-serif;color:#121212;margin:0 0 14px}p{margin:0 0 18px}
 label{display:block;font-weight:700;margin-bottom:8px}#pw{width:100%;font:inherit;font-size:20px;padding:15px 16px;border:2px solid #121212;background:#fff;color:inherit}
 .rm{display:flex;gap:12px;align-items:center;font-weight:400;margin:16px 0 20px}.rm input{width:24px;height:24px;flex:none;accent-color:#121212}
+#lg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 26px}#lg button{width:auto;background:none;color:#121212;padding:10px 0;border-bottom:3px solid transparent;font-weight:400}#lg [aria-pressed=true]{border-color:#121212;font-weight:700}
 button{width:100%;font:inherit;font-weight:700;padding:15px;border:0;background:#121212;color:#fff;cursor:pointer}button:disabled{opacity:.6}
 :focus-visible{outline:3px solid #121212;outline-offset:3px}#msg{min-height:3em;margin-top:16px}</style></head><body>
-<form id="lf" hidden><h1>Семейная страница</h1><p>Здесь семейные фотографии и документы. Чтобы открыть, введите пароль.</p><label for="pw">Пароль</label><input id="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><label class="rm"><input id="rm" type="checkbox" checked>Запомнить на этом телефоне</label><button id="go">Открыть</button><p id="msg" role="status"></p></form>
+<form id="lf" hidden><div id="lg"></div><h1 data-t="Семейная страница"></h1><p data-t="Здесь семейные фотографии и документы. Чтобы открыть, введите пароль."></p><label for="pw" data-t="Пароль"></label><input id="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><label class="rm"><input id="rm" type="checkbox" checked><span data-t="Запомнить на этом телефоне"></span></label><button id="go" data-t="Открыть"></button><p id="msg" role="status"></p></form>
 <noscript><p>Откройте эту страницу в обычном браузере: Chrome, Safari или Яндекс.</p></noscript>
 <script>
-(()=>{const C={"salt": "C/kHph6rPVuFLnfMhW/Vfw==", "it": 1000000, "v": "f14f7ed19b"},$=i=>document.getElementById(i),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),wait=t=>new Promise(r=>setTimeout(r,t));let key;
+(()=>{const C={"salt": "C/kHph6rPVuFLnfMhW/Vfw==", "it": 1000000, "v": "55a2de5d89", "l": {"ru": "55a2de5d89", "tt": "1ae7fac4c8", "en": "d1d25cd160"}, "t": {"ru": {"Введите пароль.": "Введите пароль.", "Запомнить на этом телефоне": "Запомнить на этом телефоне", "Здесь семейные фотографии и документы. Чтобы открыть, введите пароль.": "Здесь семейные фотографии и документы. Чтобы открыть, введите пароль.", "Не получилось загрузить страницу. Проверьте интернет и нажмите ещё раз.": "Не получилось загрузить страницу. Проверьте интернет и нажмите ещё раз.", "Открываю…": "Открываю…", "Открыть": "Открыть", "Пароль": "Пароль", "Пароль не подошёл. Проверьте буквы и попробуйте ещё раз.": "Пароль не подошёл. Проверьте буквы и попробуйте ещё раз.", "Семейная страница": "Семейная страница", "Этот браузер не умеет открывать страницу. Откройте ссылку в Chrome, Safari или Яндекс Браузере.": "Этот браузер не умеет открывать страницу. Откройте ссылку в Chrome, Safari или Яндекс Браузере."}, "tt": {"Введите пароль.": "Серсүзне кертегез.", "Запомнить на этом телефоне": "Бу телефонда истә калдыру", "Здесь семейные фотографии и документы. Чтобы открыть, введите пароль.": "Монда гаилә фотолары һәм документлары. Ачу өчен серсүзне кертегез.", "Не получилось загрузить страницу. Проверьте интернет и нажмите ещё раз.": "Битне йөкләп булмады. Интернетны тикшереп, яңадан басыгыз.", "Открываю…": "Ачам…", "Открыть": "Ачу", "Пароль": "Серсүз", "Пароль не подошёл. Проверьте буквы и попробуйте ещё раз.": "Серсүз туры килмәде. Хәрефләрне тикшереп, яңадан кертеп карагыз.", "Семейная страница": "Гаилә бите", "Этот браузер не умеет открывать страницу. Откройте ссылку в Chrome, Safari или Яндекс Браузере.": "Бу браузер битне ача алмый. Сылтаманы Chrome, Safari яки Яндекс Браузерда ачыгыз."}, "en": {"Введите пароль.": "Enter the password.", "Запомнить на этом телефоне": "Remember on this phone", "Здесь семейные фотографии и документы. Чтобы открыть, введите пароль.": "Family photos and documents are kept here. Enter the password to open the page.", "Не получилось загрузить страницу. Проверьте интернет и нажмите ещё раз.": "The page couldn’t be loaded. Check your internet connection and press again.", "Открываю…": "Opening…", "Открыть": "Open", "Пароль": "Password", "Пароль не подошёл. Проверьте буквы и попробуйте ещё раз.": "The password didn’t match. Check the letters and try again.", "Семейная страница": "Family page", "Этот браузер не умеет открывать страницу. Откройте ссылку в Chrome, Safari или Яндекс Браузере.": "This browser can’t open the page. Open the link in Chrome, Safari or Yandex Browser."}}, "n": {"ru": "Русский", "tt": "Татарча", "en": "English"}},$=i=>document.getElementById(i),T=k=>C.t[lang][k]||k,
+ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),wait=t=>new Promise(r=>setTimeout(r,t));let key,lang='ru';try{const l=localStorage.getItem('lang');if(C.l[l])lang=l}catch{}
 // ключ хранится в браузере так, что прочитать его нельзя, можно только расшифровать им страницу
 const db=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('fam',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',m),q=f(t.objectStore('k'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
 const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-zа-я0-9]/g,'');
@@ -16,11 +18,13 @@ async function derive(p){const b=await crypto.subtle.importKey('raw',new TextEnc
  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:ub(C.salt),iterations:C.it},b,{name:'AES-GCM',length:256},false,['decrypt'])}
 const dec=(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
 async function get(n){for(let i=0;;i++){try{const r=await fetch('d/'+n+'.bin');if(!r.ok)throw Error(r.status);return new Uint8Array(await r.arrayBuffer())}catch(e){if(i>3)throw e;await wait(600*2**i)}}}
-const urls={},open_=n=>urls[n]||=get(n).then(b=>dec(key,b)).then(b=>URL.createObjectURL(new Blob([b],{type:'image/webp'}))).catch(e=>{delete urls[n];throw e});
+const urls={},open_=(n,ty='image/webp')=>urls[n]||=get(n).then(b=>dec(key,b)).then(b=>URL.createObjectURL(new Blob([b],{type:ty}))).catch(e=>{delete urls[n];throw e});
 // снимок: лёгкий при прокрутке, крупный по нажатию
-window.LZ={load(i){if(!i.dataset.b)return Promise.resolve(i.src);return i._p||=open_(i.dataset.b).then(u=>{i.src=u;i.style.background='';delete i.dataset.b;return u}).catch(()=>{i._p=0;return i.src})},
+window.LZ={url:open_,load(i){if(!i.dataset.b)return Promise.resolve(i.src);return i._p||=open_(i.dataset.b).then(u=>{i.src=u;i.style.background='';delete i.dataset.b;return u}).catch(()=>{i._p=0;return i.src})},
  big(s,i){const l=s.dataset.l,t=i._t={};LZ.load(s).then(u=>{if(i._t==t)i.src=u}).then(()=>l&&open_(l)).then(u=>{if(u&&i._t==t)i.src=u}).catch(()=>{})}};
-async function show(b){const t=JSON.parse(new TextDecoder().decode(await dec(key,b)));$('ls').remove();document.documentElement.classList.add('js');document.title=t.title;
+// другой язык: страница перезагружается; если пароль не просили запомнить, ключ живёт в браузере только до этой загрузки
+window.SETLANG=async l=>{try{localStorage.setItem('lang',l);if(!await db('readonly',o=>o.get(C.salt)))await db('readwrite',o=>o.put(key,'once'))}catch{}location.reload()};
+async function show(b){const t=JSON.parse(new TextDecoder().decode(await dec(key,b)));document.documentElement.lang=t.lang;$('ls').remove();document.documentElement.classList.add('js');document.title=t.title;
  const s=document.createElement('style');s.textContent=t.css;document.head.append(s);document.body.innerHTML=t.body;
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)LZ.load(e.target).then(()=>{if(!e.target.dataset.b)io.unobserve(e.target)})},{rootMargin:'900px 0px'});
  for(const i of document.querySelectorAll('img[data-b]'))io.observe(i);
@@ -29,14 +33,17 @@ async function show(b){const t=JSON.parse(new TextDecoder().decode(await dec(key
  $('forget').onclick=()=>{try{localStorage.clear()}catch{}db('readwrite',o=>o.clear()).catch(()=>{}).then(()=>location.replace(location.pathname))};
  scrollTo(0,0);
  for(const f of t.fonts)get(f.n).then(b=>dec(key,b)).then(b=>new FontFace(f.f,b,{style:f.s,weight:f.w,unicodeRange:f.u}).load()).then(x=>document.fonts.add(x)).catch(()=>{})}
-const main=get('p'+C.v);main.catch(()=>{});
+let main;const start=()=>{main=get('p'+C.l[lang]);main.catch(()=>{})};start();
+const words=()=>{document.documentElement.lang=lang;document.title=T('Семейная страница');for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.dataset.t);const N=Object.keys(C.n);
+ $('lg').replaceChildren(...(N.length<2?[]:N.map(l=>{const b=document.createElement('button');b.type='button';b.lang=l;b.textContent=C.n[l];b.setAttribute('aria-pressed',l==lang);b.onclick=()=>{lang=l;try{localStorage.setItem('lang',l)}catch{}say('');words();start()};return b})))};
 const say=t=>$('msg').textContent=t;
-$('lf').onsubmit=async e=>{e.preventDefault();const p=$('pw').value,b=$('go'),rm=$('rm').checked;if(!norm(p))return say('Введите пароль.');b.disabled=true;say('Открываю…');await wait(30);
- try{let d;try{d=await main}catch{d=await get('p'+C.v)}
-  key=await derive(p);try{await dec(key,d)}catch{say('Пароль не подошёл. Проверьте буквы и попробуйте ещё раз.');b.disabled=false;$('pw').focus();return}
+$('lf').onsubmit=async e=>{e.preventDefault();const p=$('pw').value,b=$('go'),rm=$('rm').checked;if(!norm(p))return say(T('Введите пароль.'));b.disabled=true;say(T('Открываю…'));await wait(30);
+ try{let d;try{d=await main}catch{d=await get('p'+C.l[lang])}
+  key=await derive(p);try{await dec(key,d)}catch{say(T('Пароль не подошёл. Проверьте буквы и попробуйте ещё раз.'));b.disabled=false;$('pw').focus();return}
   if(rm)await db('readwrite',o=>o.put(key,C.salt)).catch(()=>{});await show(d)}
- catch(x){say('Не получилось загрузить страницу. Проверьте интернет и нажмите ещё раз.');b.disabled=false}};
-(async()=>{if(!window.crypto||!crypto.subtle){$('lf').hidden=false;$('go').disabled=true;return say('Этот браузер не умеет открывать страницу. Откройте ссылку в Chrome, Safari или Яндекс Браузере.')}
- try{const k=await db('readonly',o=>o.get(C.salt));if(k){key=k;return await show(await main)}}catch{}
+ catch(x){say(T('Не получилось загрузить страницу. Проверьте интернет и нажмите ещё раз.'));b.disabled=false}};
+words();
+(async()=>{if(!window.crypto||!crypto.subtle){$('lf').hidden=false;$('go').disabled=true;return say(T('Этот браузер не умеет открывать страницу. Откройте ссылку в Chrome, Safari или Яндекс Браузере.'))}
+ try{const k=await db('readonly',o=>o.get(C.salt))||await db('readonly',o=>o.get('once'));await db('readwrite',o=>o.delete('once'));if(k){key=k;return await show(await main.catch(()=>get('p'+C.l[lang])))}}catch{}
  $('lf').hidden=false})()})()
 </script></body></html>
