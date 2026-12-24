@@ -8,7 +8,7 @@ button{width:100%;font:inherit;font-weight:700;padding:15px;border:0;border-radi
 <form id="lf" hidden><h1>Семейная страница</h1><p>Здесь семейные фотографии и документы. Чтобы открыть, введите пароль.</p><label for="pw">Пароль</label><input id="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><label class="rm"><input id="rm" type="checkbox" checked>Запомнить на этом телефоне</label><button id="go">Открыть</button><p id="msg" role="status"></p></form>
 <noscript><p>Откройте эту страницу в обычном браузере: Chrome, Safari или Яндекс.</p></noscript>
 <script>
-(()=>{const C={"salt": "C/kHph6rPVuFLnfMhW/Vfw==", "it": 1000000, "v": "44be3d5c59"},$=i=>document.getElementById(i),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),wait=t=>new Promise(r=>setTimeout(r,t));let key;
+(()=>{const C={"salt": "C/kHph6rPVuFLnfMhW/Vfw==", "it": 1000000, "v": "647538e24c"},$=i=>document.getElementById(i),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),wait=t=>new Promise(r=>setTimeout(r,t));let key;
 // ключ хранится в браузере так, что прочитать его нельзя, можно только расшифровать им страницу
 const db=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('fam',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',m),q=f(t.objectStore('k'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
 const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-zа-я0-9]/g,'');
